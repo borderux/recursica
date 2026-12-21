@@ -1,5 +1,14 @@
 # @recursica/storybook-template
 
+## 0.7.18
+
+### Patch Changes
+
+- 60cf067: Library builds no longer inline `import.meta.env` or any `VITE_*` value into `dist/`. Dev-only warnings are now gated by an inline `process.env.NODE_ENV !== "production"` check, so app bundlers remove them from production builds. Before, they could stay on in production when `NODE_ENV` wasn't defined.
+- Updated dependencies [60cf067]
+- Updated dependencies [40bb092]
+  - @recursica/adapter-common@1.8.0
+
 ## 0.7.17
 
 ### Patch Changes
