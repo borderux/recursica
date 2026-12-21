@@ -1,5 +1,15 @@
 # @recursica/adapter-common
 
+## 1.8.0
+
+### Minor Changes
+
+- 40bb092: Remove the dev-only `overStyled` highlight: the injected `<style>`, the `recursica.toggleOverStyled()` console command, and the `toggleGlobalOverStyled`, `isGlobalOverStyledActive`, `useGlobalOverStyled`, `injectOverStyledStyles`, `registerOverStyledConsoleCommand` and `IS_DEV` exports. The `overStyled` prop and `RecursicaOverStyled` type are unchanged.
+
+### Patch Changes
+
+- 60cf067: Library builds no longer inline `import.meta.env` or any `VITE_*` value into `dist/`. Dev-only warnings are now gated by an inline `process.env.NODE_ENV !== "production"` check, so app bundlers remove them from production builds. Before, they could stay on in production when `NODE_ENV` wasn't defined.
+
 ## 1.7.0
 
 ### Minor Changes
