@@ -1,5 +1,11 @@
 # @recursica/adapter-common
 
+## 1.7.0
+
+### Minor Changes
+
+- 495d618: `RecursicaToastProps` takes an `action` slot: a node, typically a small button, rendered after the message and before the close button.
+
 ## 1.6.0
 
 ### Minor Changes
