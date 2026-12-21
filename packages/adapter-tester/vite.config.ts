@@ -6,6 +6,8 @@ export default defineConfig(({ mode }) => {
   const isLibrary = mode === "library";
 
   return {
+    // Library builds must not inline env vars (CI sets VITE_* for other apps). No VITE_* or .env value matches this prefix.
+    envPrefix: "RECURSICA_LIBRARY_BUILD_NO_ENV_",
     plugins: [
       ...(isLibrary
         ? [

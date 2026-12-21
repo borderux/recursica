@@ -5,7 +5,6 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { IS_DEV } from "../../utils/isDev";
 
 /**
  * Marks the last Breadcrumb child as the current page: adds `aria-current="page"`, and — if the
@@ -30,7 +29,7 @@ export function markCurrentPageItem(children: ReactNode): ReactNode {
     const isInteractive =
       elementProps.href !== undefined || elementProps.onClick !== undefined;
 
-    if (IS_DEV && isInteractive) {
+    if (process.env.NODE_ENV !== "production" && isInteractive) {
       console.warn(
         "[Breadcrumb] The last item represents the current page and should be plain, " +
           "non-interactive text (e.g. a <span>), not a link. Breadcrumb stripped its href/onClick " +
