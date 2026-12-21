@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { IS_DEV } from "./isDev";
 
 const REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
 const REACT_MEMO_TYPE = Symbol.for("react.memo");
@@ -22,7 +21,7 @@ function canAcceptRef(Component: any): boolean {
 
 export function wrapComponent<T>(Component: T): T {
   // If we are in production, immediately return the original component to skip all runtime overhead
-  if (!IS_DEV) {
+  if (process.env.NODE_ENV === "production") {
     return Component;
   }
 
@@ -43,7 +42,7 @@ export function wrapComponent<T>(Component: T): T {
     // otherwise drop it silently (a real ref attached to a component that never renders it is a
     // no-op either way) and, in dev, log a clearer message pointing at the real cause instead of
     // letting React's generic warning fire with no context.
-    if (IS_DEV && ref && !acceptsRef) {
+    if (process.env.NODE_ENV !== "production" && ref && !acceptsRef) {
       console.warn(
         `[wrapComponent] "${wrappedDisplayName}" does not support refs (not a class component or ` +
           `forwardRef) — the ref passed to it was dropped instead of forcing React's "function ` +
