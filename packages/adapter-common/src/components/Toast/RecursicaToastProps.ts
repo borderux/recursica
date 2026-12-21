@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /**
  * Props for the Recursica Toast notification component.
  *
@@ -13,4 +15,11 @@ export interface RecursicaToastProps {
   variant?: "default" | "error" | "success" | (string & {});
   /** Forced disabled loading state property */
   loading?: false;
+  /**
+   * Rendered after the message, before the close button. Typically a small button.
+   *
+   * Layout: `[icon] message [action] [close]`, with the Toast's `spacing` token between
+   * items. The action takes the layer's `button` color (`colors.<layer>.button`).
+   */
+  action?: ReactNode;
 }
