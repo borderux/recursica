@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { IS_DEV, useGlobalOverStyled } from "./overStyledControl";
+import { IS_DEV } from "./isDev";
 
 const REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
 const REACT_MEMO_TYPE = Symbol.for("react.memo");
@@ -39,9 +39,6 @@ export function wrapComponent<T>(Component: T): T {
     (Component as any).displayName || (Component as any).name || "Component";
 
   const Wrapped = React.forwardRef<any, any>((props, ref) => {
-    const { overStyled } = props;
-    const isGlobalActive = useGlobalOverStyled();
-
     // Only forward `ref` into the wrapped component's own props if it can actually accept one —
     // otherwise drop it silently (a real ref attached to a component that never renders it is a
     // no-op either way) and, in dev, log a clearer message pointing at the real cause instead of
@@ -56,14 +53,7 @@ export function wrapComponent<T>(Component: T): T {
     const elementProps = acceptsRef ? { ...props, ref } : props;
 
     // Use React.createElement to avoid TypeScript ref assignment mismatch in HOC
-    const element = React.createElement(Component as any, elementProps as any);
-
-    // Only render the wrapping div if overStyled prop is active and global highlight is turned on
-    if (overStyled && isGlobalActive) {
-      return <div className="recursica-over-styled">{element}</div>;
-    }
-
-    return element;
+    return React.createElement(Component as any, elementProps as any);
   });
 
   Wrapped.displayName =

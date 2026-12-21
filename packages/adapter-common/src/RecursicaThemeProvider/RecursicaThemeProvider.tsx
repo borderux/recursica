@@ -2,10 +2,6 @@
 
 import { useEffect } from "react";
 import {
-  injectOverStyledStyles,
-  registerOverStyledConsoleCommand,
-} from "../utils/overStyledControl";
-import {
   RecursicaManifestContext,
   type RecursicaManifest,
 } from "./RecursicaManifestContext";
@@ -58,11 +54,6 @@ export function RecursicaThemeProvider({
       body.removeAttribute(LAYER_ATTRIBUTE);
     };
   }, [initLayer0]);
-
-  useEffect(() => {
-    injectOverStyledStyles();
-    registerOverStyledConsoleCommand();
-  }, []);
 
   return (
     <RecursicaManifestContext.Provider value={manifest}>
