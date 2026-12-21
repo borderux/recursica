@@ -5,7 +5,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { IS_DEV } from "../../utils/overStyledControl";
+import { IS_DEV } from "../../utils/isDev";
 
 /**
  * Marks the last Breadcrumb child as the current page: adds `aria-current="page"`, and — if the

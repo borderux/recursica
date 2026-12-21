@@ -4,6 +4,5 @@ export * from "./mergeClassNames";
 export * from "./mergeStyles";
 export * from "./normalizeComboboxData";
 export * from "./omitUnsupportedProps";
-export * from "./overStyledControl";
 export * from "./withCallerOverride";
 export * from "./wrapComponent";
